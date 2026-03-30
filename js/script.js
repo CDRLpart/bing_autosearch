@@ -319,6 +319,8 @@
     }
 };
 
+window.BING_AUTOSEARCH = BING_AUTOSEARCH;
+
 window.addEventListener("load", () => {
     BING_AUTOSEARCH.load();
 

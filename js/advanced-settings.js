@@ -1,7 +1,9 @@
 (() => {
-    if (typeof window.BING_AUTOSEARCH === "undefined") {
+    if (typeof BING_AUTOSEARCH === "undefined") {
         return;
     }
+
+    window.BING_AUTOSEARCH = BING_AUTOSEARCH;
 
     const RANDOM_INTERVAL_SENTINEL = 9999;
     const COOKIE_TTL_DAYS = 365;
