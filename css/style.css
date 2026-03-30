@@ -58,6 +58,29 @@ body {
     cursor: pointer;
 }
 
+#modal-help textarea {
+    resize: vertical;
+}
+
+#modal-help .text-muted {
+    color: #6c757d !important;
+}
+
+#grp-ai-settings .alert {
+    margin-bottom: 1rem;
+}
+
+.smart-cookie-panel {
+    background: #f5f7fb;
+    border: 1px solid #d8deea;
+    border-radius: 0.5rem;
+    padding: 0.9rem;
+}
+
+.smart-cookie-panel p {
+    font-weight: normal !important;
+}
+
 #div-bing {
     display: none !important;
     width: 0px !important;

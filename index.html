@@ -110,12 +110,78 @@
                                     <option value="15000">15 seconds</option>
                                     <option value="30000">30 seconds</option>
                                     <option value="60000">60 seconds</option>
-                                    <option value="9999">10~60 seconds (random)</option>
+                                    <option value="9999">Custom random range</option>
                                     <option value="120000">02 minutes</option>
                                     <option value="180000">03 minutes</option>
                                     <option value="240000">04 minutes</option>
                                     <option value="300000">05 minutes (recomended for restricted accounts)</option>
                                 </select>
+                                <div class="row g-2 pt-2" id="grp-random-range">
+                                    <div class="col-6">
+                                        <label class="small text-muted" for="inp-random-min">Random min (seconds)</label>
+                                        <input type="number" class="form-control" id="inp-random-min" min="1" max="3600" value="10" />
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="small text-muted" for="inp-random-max">Random max (seconds)</label>
+                                        <input type="number" class="form-control" id="inp-random-max" min="1" max="3600" value="60" />
+                                    </div>
+                                </div>
+                                <p class="small text-muted mb-0 pt-2">The custom range is used only when "Custom random range" is selected.</p>
+                            </div>
+                            <div class="form-group pb-3">
+                                <strong>Search Source</strong>
+                                <select class="form-select" id="slc-search-mode">
+                                    <option value="classic" selected="selected">Classic built-in terms</option>
+                                    <option value="ai">AI-generated search topics</option>
+                                </select>
+                                <p class="small text-muted mb-0 pt-2">AI mode creates cohesive search terms first, then searches them automatically.</p>
+                            </div>
+                            <div id="grp-ai-settings">
+                                <div class="alert alert-warning small py-2">
+                                    AI requests run directly from your browser. API keys stay local in this browser and are only saved if you enable local key storage.
+                                </div>
+                                <div class="form-group pb-3">
+                                    <strong>AI Provider</strong>
+                                    <select class="form-select" id="slc-ai-provider">
+                                        <option value="gemini" selected="selected">Gemini (recommended)</option>
+                                        <option value="openai">ChatGPT API</option>
+                                        <option value="anthropic">Claude API</option>
+                                    </select>
+                                </div>
+                                <div class="form-group pb-3">
+                                    <strong>API Key</strong>
+                                    <input type="password" class="form-control" id="inp-ai-key" placeholder="Paste your API key" autocomplete="off" />
+                                    <div class="form-check pt-2">
+                                        <input class="form-check-input" type="checkbox" id="chk-save-ai-key" />
+                                        <label class="form-check-label small" for="chk-save-ai-key">Save API key locally in this browser</label>
+                                    </div>
+                                </div>
+                                <div class="form-group pb-3">
+                                    <strong>Model</strong>
+                                    <input type="text" class="form-control" id="inp-ai-model" placeholder="Leave empty to use the provider default" />
+                                </div>
+                                <div class="form-group pb-3">
+                                    <strong>Search Topic Brief</strong>
+                                    <textarea class="form-control" id="txt-topic-brief" rows="3" placeholder="Example: gaming laptops, racing sims, retro consoles, and game development"></textarea>
+                                    <p class="small text-muted mb-0 pt-2">This tells the AI which related topics should fit together during a run.</p>
+                                </div>
+                                <div class="form-group pb-3">
+                                    <strong>Smart Cookie Mode</strong>
+                                    <select class="form-select" id="slc-smart-cookie">
+                                        <option value="false" selected="selected">Disabled</option>
+                                        <option value="true">Enabled</option>
+                                    </select>
+                                    <p class="small text-muted mb-0 pt-2">Builds a persistent interest profile from your notes and previous runs so new search terms stay on-brand.</p>
+                                </div>
+                                <div class="form-group pb-3" id="grp-smart-cookie-notes">
+                                    <strong>Smart Cookie Interests</strong>
+                                    <textarea class="form-control" id="txt-smart-cookie-notes" rows="3" placeholder="Example: I like privacy tools, Linux, programming, indie games, and camera gear. Keep the searches natural and mixed."></textarea>
+                                </div>
+                                <div class="smart-cookie-panel pb-3">
+                                    <strong>Current Smart Cookie Profile</strong>
+                                    <p class="small mb-2" id="p-smart-cookie-profile">No smart cookie profile stored yet.</p>
+                                    <button type="button" class="btn btn-outline-secondary btn-sm" id="btn-clear-smart-cookie">Reset smart cookie profile</button>
+                                </div>
                             </div>
                             <div class="form-group">
                                 <strong>Multi-tab Mode</strong>
@@ -134,5 +200,6 @@
         </div>
     </div>
     <script type="text/javascript" src="js/script.js" defer></script>
+    <script type="text/javascript" src="js/advanced-settings.js" defer></script>
 </body>
 </html>
